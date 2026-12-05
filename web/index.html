@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3eee5">
+  <title>FeeTrace · Usage billing</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="mast wrap">
+    <a href="/" class="brand"><span aria-hidden="true"></span>FeeTrace</a>
+    <span class="sample">Fictional usage · INR</span>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <h1>From usage to invoice.</h1>
+      <p>Replay a billing period and see exactly why each usage event appears on the invoice or stays out.</p>
+    </section>
+    <div class="workspace">
+      <form id="settings" aria-labelledby="settings-title">
+        <h2 id="settings-title">Billing close</h2>
+        <p>November 2026 · UTC</p>
+        <label for="scenario">Replay scenario</label>
+        <select id="scenario" name="scenario">
+          <option value="closed">Close on time</option>
+          <option value="grace">Allow 48 hours for late arrivals</option>
+          <option value="conflict">Conflicting event ID</option>
+        </select>
+        <details>
+          <summary>Set a custom close time</summary>
+          <label for="cutoff">Close time (UTC)</label>
+          <input id="cutoff" type="datetime-local" step="1">
+          <p>Leave blank to use the scenario’s close time.</p>
+        </details>
+        <button id="run" type="submit">Replay invoice</button>
+        <p id="status" role="status">Loading the sample invoice.</p>
+      </form>
+      <section id="bill" class="bill" aria-labelledby="bill-title" hidden>
+        <div class="bill-head">
+          <div><h2 id="bill-title">Invoice total</h2><strong id="total"></strong></div>
+          <button id="download" type="button" class="secondary">Export JSON</button>
+        </div>
+        <p id="delta"></p>
+        <div class="billed-period"><span id="period"></span><span id="closed-at"></span></div>
+        <p id="description"></p>
+        <div id="meters" class="meters"></div>
+        <details class="fingerprint"><summary>Invoice fingerprint</summary><code id="fingerprint"></code></details>
+      </section>
+    </div>
+    <section id="review" class="review" aria-labelledby="review-title" hidden>
+      <div class="review-head">
+        <div><h2 id="review-title">Event audit</h2><p>Follow the source rows that did and did not count toward the invoice.</p></div>
+        <div>
+          <label for="filter">Show events</label>
+          <select id="filter">
+            <option value="all">All events</option>
+            <option value="billed">Billed</option>
+            <option value="duplicate">Duplicate</option>
+            <option value="after_close">After close</option>
+            <option value="outside_period">Outside period</option>
+            <option value="conflict">Conflicting ID</option>
+          </select>
+        </div>
+      </div>
+      <dl class="counts" id="counts"></dl>
+      <div tabindex="0" class="scroll-table" role="region" aria-label="Usage event decisions" id="audit-scroll">
+        <table>
+          <thead><tr><th scope="col">Event</th><th scope="col">Units</th><th scope="col">Occurred (UTC)</th><th scope="col">Received (UTC)</th><th scope="col">Decision</th></tr></thead>
+          <tbody id="events"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

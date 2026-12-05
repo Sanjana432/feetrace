@@ -1,0 +1,12 @@
+{
+  "period": {
+    "start": "2026-11-01T00:00:00Z",
+    "end": "2026-12-01T00:00:00Z",
+    "close": "2026-12-03T00:00:00Z"
+  },
+  "events": [
+    {"id":"CUSTOM-1","meter":"api","units":"1120","occurredAt":"2026-11-02T10:00:00Z","receivedAt":"2026-11-03T02:00:00Z"},
+    {"id":"CUSTOM-1","meter":"api","units":"1120","occurredAt":"2026-11-02T10:00:00Z","receivedAt":"2026-11-03T02:00:01Z"},
+    {"id":"CUSTOM-2","meter":"export","units":"120","occurredAt":"2026-11-28T03:00:00Z","receivedAt":"2026-12-02T12:00:00Z"}
+  ]
+}
