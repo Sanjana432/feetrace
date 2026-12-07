@@ -13,7 +13,7 @@ test("dashboard and replay share the typed engine over localhost", async () => {
   try {
     const page = await fetch(url);
     assert.equal(page.status, 200);
-    assert.match(await page.text(), /From usage to invoice\./);
+    assert.match(await page.text(), /Usage billing audit/);
     const script = await fetch(url + "/app.js");
     assert.equal(script.headers.get("content-type"), "text/javascript; charset=utf-8");
     assert.doesNotMatch(await script.text(), /import type|type DemoReport/);

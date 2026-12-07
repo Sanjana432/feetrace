@@ -3,20 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3eee5">
+  <meta name="theme-color" content="#f2f6f5">
   <title>FeeTrace · Usage billing</title>
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/app.js"></script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to billing workspace</a>
   <header class="mast wrap">
     <a href="/" class="brand"><span aria-hidden="true"></span>FeeTrace</a>
     <span class="sample">Fictional usage · INR</span>
   </header>
-  <main class="wrap">
+  <main class="wrap" id="main" tabindex="-1">
     <section class="intro">
-      <h1>From usage to invoice.</h1>
-      <p>Replay a billing period and see exactly why each usage event appears on the invoice or stays out.</p>
+      <h1>Usage billing audit</h1>
+      <p>Replay a billing period, verify charges, and review excluded usage events.</p>
     </section>
     <div class="workspace">
       <form id="settings" aria-labelledby="settings-title">
