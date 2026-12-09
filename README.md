@@ -35,3 +35,5 @@ Select **Conflicting event ID** and filter the audit to **Conflicting ID**. Comp
 The CLI input accepts an object with `period` and `events`. See the [example input](examples/custom.json). Use integer unit counts as strings and UTC timestamps such as `2026-11-02T10:00:00Z`. The invoice engine accepts at most 500 events.
 
 The server replays fixed examples in memory. It omits taxation, credits, persistence, real payment collection, and automatic adjustments to closed invoices. A production extension would freeze issued reports, store incoming events with a unique ID constraint, and post explicit adjustments for usage received after issuance.
+
+[Engineering walkthrough](ENGINEERING.md) covers a reproducible comparison, the expected evidence, and the model boundary.
